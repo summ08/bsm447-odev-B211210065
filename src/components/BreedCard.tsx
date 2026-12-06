@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { formatBreedName } from '../api/dogApi';
+import { formatBreedName } from '../api/kopekApi';
 import { COLORS } from '../theme/colors';
 import { BreedItem } from '../types/breed';
 
