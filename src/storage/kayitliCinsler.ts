@@ -3,7 +3,7 @@ import { BreedItem } from '../types/breed';
 
 const KAYÝTLÝ_ÝRK_ANAHTARÝ = '@bsm447_k33_kayitli_irklar';
 
-export async function kayitliIrklarýYükle(): Promise<BreedItem[]> {
+export async function kayitliIrklariYukle(): Promise<BreedItem[]> {
 	const ham = await AsyncStorage.getItem(KAYÝTLÝ_ÝRK_ANAHTARÝ);
 	if (!ham) {
 		return [];

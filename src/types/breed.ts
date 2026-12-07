@@ -6,7 +6,7 @@ MainParamaList ve rootstackparamlist detay ekranýna route. params ile breed nesn
 
 export interface BreedItem {
     name: string;
-    subBreeds: string[];
+    altIrklar: string[];
 
 }
 export type MainTabParamList = {

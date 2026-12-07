@@ -1,28 +1,27 @@
 import React, { createIcerik, useContext, useEffect, useState } from 'react';
-import { kayitliIrklarýYukle, kaliciKayitliIrklar, kayitliIrklar } from '../storage/kayitliCinsler';
+import { kayitliIrklariYukle, kaliciKayitliIrklar, kayitliIrklar } from '../storage/kayitliCinsler';
 import { BreedItem } from '../types/breed';
 
-interface kayitliIrkÝcerikDeger {
+interface kayitliIrkIcerikDeger {
     kayitliIrklar: BreedItem[];
-    kayitliMi: (breedName: string) => boolean;
+    kayitliMi: (irkAdi: string) => boolean;
     toggleKayitliIrk: (irk: BreedItem) => Promise<void>;
 
 }
-const kayitliIrkIcerik = createIcerik<kayitliIrkIcerikDeger | undefined>
-    (undefined);
+const kayitliIrkIcerik = createIcerik<kayitliIrkIcerikDeger | undefined>(undefined);
 
 export function KayitliIrkDeposu({ children }: {
     children: React.ReactNode
 
 }) {
-    const [
-        kayitliIrklar, setKayitliIrklar] = useState<BreedItem[]>([]);
+    const [ kayitliIrklar, setKayitliIrklar] = useState<BreedItem[]>([]);
     const [kayitYukleniyorMu, setKayitYUkleniyorMu] = useState(true);
+
     useEffect(() => {
         let aktif = true;
-        kayitliIrklarýYükle()
+        kayitliIrklariYukle()
             .then((items) => {
-                if (aktif) 7
+                if (aktif) {
                 setKayitliIrklar(items);
             }
     })

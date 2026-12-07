@@ -2,8 +2,13 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\components"
+    "\\src\\api",
+    "\\src\\components",
+    "\\src\\ekranlar",
+    "\\src\\icerik",
+    "\\src\\storage",
+    "\\src\\types"
   ],
-  "SelectedNode": "\\tsconfig.json",
+  "SelectedNode": "\\src\\ekranlar\\kaydedilenlerEkran.tsx",
   "PreviewInSolutionExplorer": false
 }
