@@ -12,7 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { irkGorselleriniGetir, irkAdiniDuzenle } from '../api/kopekApi';
 import { useKayitliIrklar } from '../icerik/kayitliIrkIcerik';
-import { COLORS } from '../theme/colors';
+import { renkler } from '../theme/renkler';
 import { RootStackParamList } from '../types/breed';
 type Props = NativeStackScreenProps<RootStackParamList, 'Detay'>;
 

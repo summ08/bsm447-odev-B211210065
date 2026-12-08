@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { formatBreedName } from '../api/kopekApi';
-import { COLORS } from '../theme/colors';
+import { irkAdiniDuzenle } from '../api/kopekApi';
+import { renkler } from '../theme/renkler';
 import { BreedItem } from '../types/breed';
 
 interface BreedCardProps {
@@ -18,7 +18,7 @@ export default function BreedCard({
   isSaved = false,
   variant = 'list',
 }: BreedCardProps) {
-  const hasSubBreeds = breed.subBreeds.length > 0;
+    const hasSubBreeds = breed.altIrklar.length > 0;
 
   return (
     <Pressable

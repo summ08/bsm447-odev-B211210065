@@ -15,7 +15,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { rzIrklariniGetir } from '../api/kopekApi';
 import BreedCard from '../components/BreedCard';
 import { useKayitliIrklar } from '../icerik/kayitliIrkIcerik';
-import { COLORS } from '../theme/colors';
+import { renkler } from '../theme/renkler';
 import { BreedItem, MainTabParamList, RootStackParamList } from '../types/breed';
 import { kayitliIrklar, kayitliIrklariYukle } from '../storage/kayitliCinsler';
 
@@ -36,7 +36,7 @@ export default function listeEkran(
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const { isSaved } = useKayitliIrklar();
+    const { kayitliMi } = useKayitliIrklar();
     const irklariYukle = async () => {
         try {
             setLoading(true);

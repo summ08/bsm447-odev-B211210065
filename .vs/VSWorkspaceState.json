@@ -6,9 +6,10 @@
     "\\src\\components",
     "\\src\\ekranlar",
     "\\src\\icerik",
+    "\\src\\navigation",
     "\\src\\storage",
     "\\src\\types"
   ],
-  "SelectedNode": "\\src\\ekranlar\\kaydedilenlerEkran.tsx",
+  "SelectedNode": "\\App.tsx",
   "PreviewInSolutionExplorer": false
 }

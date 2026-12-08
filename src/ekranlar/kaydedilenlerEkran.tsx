@@ -11,7 +11,7 @@ import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import BreedCard from '../components/BreedCard';
 import { useKayitliIrklar } from '../icerik/kayitliIrkIcerik';
-import { COLORS } from '../theme/colors';
+import { renkler } from '../theme/renkler';
 import { MainTabParamList, RootStackParamList } from '../types/breed';
 type Props = CompositeScreenProps<
     BottomTabScreenProps<MainTabParamList, 'Kaydedilenler'>,
