@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { irkAdiniDuzenle } from '../api/kopekApi';
-import { renkler } from '../theme/renkler';
+import { RENKLER } from '../theme/renkler';
 import { BreedItem } from '../types/breed';
 
 interface BreedCardProps {
@@ -31,48 +31,33 @@ export default function BreedCard({
           variant === 'saved' ? styles.avatarSaved : styles.avatarList,
         ]}
       >
-        {variant === 'saved' ? (
-          <Ionicons name="bookmark" size={20} color={COLORS.accent} />
-        ) : (
+              {variant === 'saved' ? (<Ionicons name="bookmark" size={19} color={RENKLER.accent} /> ) : (
           <Text style={styles.avatarText}>
             {breed.name.charAt(0).toUpperCase()}
           </Text>
         )}
       </View>
 
-      <View style={styles.cardBody}>
-        <Text style={styles.breedName}>{formatBreedName(breed.name)}</Text>
-        <View style={styles.badgeRow}>
-          <View
-            style={[
-              styles.subBreedBadge,
-              hasSubBreeds ? styles.subBreedBadgeActive : styles.subBreedBadgeEmpty,
-            ]}
-          >
-            <Text
-              style={[
-                styles.subBreedBadgeText,
-                hasSubBreeds
-                  ? styles.subBreedBadgeTextActive
-                  : styles.subBreedBadgeTextEmpty,
-              ]}
-            >
-              {hasSubBreeds
-                ? `${breed.subBreeds.length} alt ırk`
-                : 'Alt ırk yok (0)'}
-            </Text>
-          </View>
-        </View>
+          <View style={styles.cardBody}>
+              <Text style={styles.irkAdi}>{irkAdiniDuzenle(breed.name)}</Text>
+              <Text
+                  style={[
+                      styles.subBreedText,
+                      hasSubBreeds && styles.subBreedTextActive,
+                  ]}
+              >
+                  {hasSubBreeds
+                      ? `${breed.altIrklar.length} alt ırk`
+                      : 'Alt ırk yok (0)'}
+              </Text>
       </View>
 
       <View style={styles.cardRight}>
         {variant === 'list' && isSaved && (
-          <View style={styles.savedBadge}>
-            <Ionicons name="bookmark" size={16} color={COLORS.accent} />
-          </View>
+                  <View style={styles.savedDot}>
+                      <Ionicons name="bookmark" size={14} color={RENKLER.accent} /></View>
         )}
-        <Ionicons name="chevron-forward" size={20} color={COLORS.primary} />
-      </View>
+              <Ionicons name="chevron-forward" size={18} color={RENKLER.textMuted} /> </View>
     </Pressable>
   );
 }
@@ -81,83 +66,69 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.surface,
-    padding: 14,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    shadowColor: COLORS.primary,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
+        backgroundColor: RENKLER.surface,
+        paddingHorizontal: 14,
+        paddingVertical: 13,
+        borderRadius: 14,
+        borderWidth: 1,
+        borderColor: RENKLER.border,
+        shadowColor: RENKLER.primary,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.04,
+        shadowRadius: 6,
+        elevation: 1,
   },
   cardPressed: {
-    backgroundColor: COLORS.surfaceMuted,
+      backgroundColor: RENKLER.surfaceMuted,
   },
   avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
+      width: 44,
+      height: 44,
+      borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
   },
   avatarList: {
-    backgroundColor: COLORS.primarySoft,
+      backgroundColor: RENKLER.primarySoft,
   },
   avatarSaved: {
-    backgroundColor: COLORS.accentSoft,
+      backgroundColor: RENKLER.accentSoft,
   },
   avatarText: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: COLORS.primary,
+      fontSize: 18,
+      fontWeight: '700',
+      color: RENKLER.primary,
   },
   cardBody: {
     flex: 1,
-    gap: 6,
+    gap: 2,
   },
-  breedName: {
-    fontSize: 17,
-    fontWeight: '800',
-    color: COLORS.textPrimary,
+    breedName: {
+        fontSize: 16,
+        fontWeight: '700',
+        color: RENKLER.textPrimary,
   },
-  badgeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    subBreedText: {
+        fontSize: 13,
+        color: RENKLER.textSecondary,
   },
-  subBreedBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: 12,
+ 
+    subBreedTextActive: {
+        color: RENKLER.accentText,
+        fontWeight: '600',
   },
-  subBreedBadgeActive: {
-    backgroundColor: COLORS.accentSoft,
-  },
-  subBreedBadgeEmpty: {
-    backgroundColor: COLORS.surfaceMuted,
-  },
-  subBreedBadgeText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  subBreedBadgeTextActive: {
-    color: COLORS.accentText,
-  },
-  subBreedBadgeTextEmpty: {
-    color: COLORS.textSecondary,
-  },
+ 
   cardRight: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  savedBadge: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: COLORS.accentSoft,
+    savedDot: {
+        width: 28,
+        height: 28,
+        borderRadius: 14,
+        backgroundColor: RENKLER.accentSoft,
     justifyContent: 'center',
     alignItems: 'center',
   },

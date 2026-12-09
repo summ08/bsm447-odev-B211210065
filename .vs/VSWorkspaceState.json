@@ -8,8 +8,9 @@
     "\\src\\icerik",
     "\\src\\navigation",
     "\\src\\storage",
+    "\\src\\theme",
     "\\src\\types"
   ],
-  "SelectedNode": "\\App.tsx",
+  "SelectedNode": "\\src\\navigation\\AppNavigator.tsx",
   "PreviewInSolutionExplorer": false
 }

@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import ListeEkran from '../ekranlar/ListeEkran';
 import KaydedilenlerEkran from '../ekranlar/KaydedilenlerEkran';
 import DetayEkran from '../ekranlar/DetayEkran';
-import { renkler } from '../theme/renkler';
+import { RENKLER } from '../theme/renkler';
 import { MainTabParamList, RootStackParamList } from '../types/breed';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -19,26 +19,30 @@ function MainTabs() {
                         return (
                             <Tab.Navigator
                                 screenOptions={({ route }) => ({
-                                    headerStyle: { backgroundColor: renkler.primary },
-                                    headerTintColor: renkler.white,
+                                    headerStyle: { backgroundColor: RENKLER.primary },
+                                    headerTintColor: RENKLER.white,
                                     headerTitleStyle: { fontWeight: '800', fontSize: 18 },
                                     headerShadowVisible: false,
-                                    tabBarActiveTintColor: renkler.accent,
-                                    tabBarInactiveTintColor: renkler.textSecondary,
+                                    tabBarActiveTintColor: RENKLER.accent,
+                                    tabBarInactiveTintColor: RENKLER.textSecondary,
                                     tabBarStyle: {
                                         backgroundColor: function MainTabs() {
                                             return (
                                                 <Tab.Navigator
                                                     screenOptions={({ route }) => ({
-                                                        headerStyle: { backgroundColor: renkler.primary },
-                                                        headerTintColor: renkler.white,
-                                                        headerTitleStyle: { fontWeight: '800', fontSize: 18 },
-                                                        headerShadowVisible: false,
-                                                        tabBarActiveTintColor: renkler.accent,
-                                                        tabBarInactiveTintColor: renkler.textSecondary,
-                                                        tabBarStyle: {
-                                                            backgroundColor: renkler.surface,
-                                                            borderTopColor: renkler.border,
+                                                        headerStyle: {
+                                                            backgroundColor: RENKLER.background,
+                                                        },
+                                                        headerTintColor: RENKLER.textPrimary,
+                                                        headerTitleStyle: {
+                                                            fontWeight: '700',
+                                                            fontSize: 19,
+                                                            color: RENKLER.textPrimary,
+                                                        }, headerShadowVisible: false,
+                                                        tabBarActiveTintColor: RENKLER.primary,
+                                                        tabBarInactiveTintColor: RENKLER.textMuted, tabBarStyle: {
+                                                            backgroundColor: RENKLER.surface,
+                                                            borderTopColor: RENKLER.border,
                                                             borderTopWidth: 1,
                                                             height: 62,
                                                             paddingBottom: 8,
@@ -46,7 +50,7 @@ function MainTabs() {
                                                         },
                                                         tabBarLabelStyle: {
                                                             fontSize: 12,
-                                                            fontWeight: '700',
+                                                            fontWeight: '600',
                                                         },
                                                         tabBarIcon: ({ color, size, focused }) => {
                                                             const iconName =
@@ -56,82 +60,10 @@ function MainTabs() {
                                                                         : 'paw-outline'
                                                                     : focused
                                                                         ? 'bookmark'
-                                                                        : 'bookmark-outline';.surface,
-                                        borderTopColor: renkler.border,
-                                        borderTopWidth: 1,
-                                        height: 62,
-                                        paddingBottom: 8,
-                                        paddingTop: 6,
-                                    },
-                                    tabBarLabelStyle: {
-                                        fontSize: 12,
-                                        fontWeight: '700',
-                                    },
-                                    tabBarIcon: ({ color, size, focused }) => {
-                                        const iconName =
-                                            route.name === 'Liste'
-                                                ? focused
-                                                    ? 'paw'
-                                                    : 'paw-outline'
-                                                : focused
-                                                    ? 'bookmark'
-                                                    : 'bookmark-outline';.primary },
-                headerTintColor: function MainTabs() {
-                    return (
-                        <Tab.Navigator
-                            screenOptions={({ route }) => ({
-                                headerStyle: { backgroundColor: renkler.primary },
-                                headerTintColor: renkler.white,
-                                headerTitleStyle: { fontWeight: '800', fontSize: 18 },
-                                headerShadowVisible: false,
-                                tabBarActiveTintColor: renkler.accent,
-                                tabBarInactiveTintColor: renkler.textSecondary,
-                                tabBarStyle: {
-                                    backgroundColor: renkler.surface,
-                                    borderTopColor: renkler.border,
-                                    borderTopWidth: 1,
-                                    height: 62,
-                                    paddingBottom: 8,
-                                    paddingTop: 6,
-                                },
-                                tabBarLabelStyle: {
-                                    fontSize: 12,
-                                    fontWeight: '700',
-                                },
-                                tabBarIcon: ({ color, size, focused }) => {
-                                    const iconName =
-                                        route.name === 'Liste'
-                                            ? focused
-                                                ? 'paw'
-                                                : 'paw-outline'
-                                            : focused
-                                                ? 'bookmark'
-                                                : 'bookmark-outline';.white,
-                headerTitleStyle: { fontWeight: '800', fontSize: 18 },
-                headerShadowVisible: false,
-                tabBarActiveTintColor: renkler.accent,
-                tabBarInactiveTintColor: renkler.textSecondary,
-                tabBarStyle: {
-                    backgroundColor: renkler.surface,
-                    borderTopColor: renkler.border,
-                    borderTopWidth: 1,
-                    height: 62,
-                    paddingBottom: 8,
-                    paddingTop: 6,
-                },
-                tabBarLabelStyle: {
-                    fontSize: 12,
-                    fontWeight: '700',
-                },
-                tabBarIcon: ({ color, size, focused }) => {
-                    const iconName =
-                        route.name === 'Liste'
-                            ? focused
-                                ? 'paw'
-                                : 'paw-outline'
-                            : focused
-                                ? 'bookmark'
-                                : 'bookmark-outline';
+                                                                        : 'bookmark-outline';
+                                                           
+            
+             
 
 return <Ionicons name={iconName} size={size} color={color} />;
         },
@@ -140,8 +72,7 @@ return <Ionicons name={iconName} size={size} color={color} />;
       <Tab.Screen
         name="Liste"
                                 component={ListeEkran}
-        options={{ title: 'Köpek Irklarý (R–Z)', tabBarLabel: 'Liste' }}
-      />
+                                                        options={{ title: 'Köpek Irklarý', tabBarLabel: 'Liste' }}   />
                             <Tab.Screen
         name="Kaydedilenler"
                                 component={KaydedilenlerEkran}
@@ -155,9 +86,15 @@ return <Ionicons name={iconName} size={size} color={color} />;
       <NavigationContainer>
           <Stack.Navigator
               screenOptions={{
-                  headerStyle: { backgroundColor: renkler.primary },
-                  headerTintColor: renkler.white,
-                  headerTitleStyle: { fontWeight: '800', fontSize: 18 },
+                  headerStyle: {
+                      backgroundColor: RENKLER.background,
+                  },
+                  headerTintColor: RENKLER.primary,
+                  headerTitleStyle: {
+                      fontWeight: '700',
+                      fontSize: 18,
+                      color: RENKLER.textPrimary,
+                  },
                   headerShadowVisible: false,
               }}
           >

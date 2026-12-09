@@ -15,7 +15,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { rzIrklariniGetir } from '../api/kopekApi';
 import BreedCard from '../components/BreedCard';
 import { useKayitliIrklar } from '../icerik/kayitliIrkIcerik';
-import { renkler } from '../theme/renkler';
+import { RENKLER } from '../theme/renkler';
 import { BreedItem, MainTabParamList, RootStackParamList } from '../types/breed';
 import { kayitliIrklar, kayitliIrklariYukle } from '../storage/kayitliCinsler';
 
@@ -77,8 +77,7 @@ if (error) {
     return (
         <View style={styles.centered}>
             <View style={styles.errorIconCircle}>
-                <Ionicons name="alert-circle" size={40} color={COLORS.danger} />
-            </View>
+                <Ionicons name="alert-circle-outline" size={36} color={RENKLER.danger} /> </View>
             <Text style={styles.errorText}>{error}</Text>
             <Pressable style={styles.retryButton} onPress={loadBreeds}>
                 <Text style={styles.retryButtonText}>Tekrar dene</Text>

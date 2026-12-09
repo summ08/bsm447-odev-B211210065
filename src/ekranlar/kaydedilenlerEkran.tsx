@@ -11,7 +11,7 @@ import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import BreedCard from '../components/BreedCard';
 import { useKayitliIrklar } from '../icerik/kayitliIrkIcerik';
-import { renkler } from '../theme/renkler';
+import { RENKLER } from '../theme/renkler';
 import { MainTabParamList, RootStackParamList } from '../types/breed';
 type Props = CompositeScreenProps<
     BottomTabScreenProps<MainTabParamList, 'Kaydedilenler'>,
@@ -21,19 +21,14 @@ export default function KaydedilenlerScreen({ navigation }: Props) {
     const { kayitliIrklar, kayitYukleniyorMu } = useKayitliIrklar();
     if (kayitYukleniyorMu) {
         return (<View style={styles.centered}>
-            <ActivityIndicator size="large" color={COLORS.primary} />
+            <ActivityIndicator size="large" color={RENKLER.primary} />
             <Text style={styles.emptySubtitle}>Kaydedilenler yükleniyor...</Text>
         </View>);
         return (
             <View style={styles.container}>
-                <View style={styles.summaryStrip}>
-                    <View style={styles.summaryLeft}>
-                        <Ionicons name="bookmark" size={15} color={COLORS.accent} />
-                        <Text style={styles.summaryTitle}>Kayýtlý Köpek Irklarý</Text>
-                    </View>
-                    <View style={styles.countPill}>
-                        <Text style={styles.countPillText}>{kayitliIrklar.length} kayýt</Text>
-                    </View>
+                <View style={styles.metaRow}>
+                    <Text style={styles.metaLabel}>Kayýtlý köpek ýrklarý</Text>
+                    <Text style={styles.metaCount}>{kayitliIrklar.length} kayýt</Text>
                 </View>
                 <FlatList
                     data={kayitliIrklar}
@@ -51,8 +46,7 @@ export default function KaydedilenlerScreen({ navigation }: Props) {
                     ListEmptyComponent={
                         <View style={styles.centered}>
                             <View style={styles.emptyIconCircle}>
-                                <Ionicons name="bookmark-outline" size={40} color={COLORS.primary} />
-                            </View>
+                                <Ionicons name="bookmark-outline" size={36} color={RENKLER.primary} />  </View>
                             <Text style={styles.emptyTitle}>Henüz kaydedilmiþ ýrk yok</Text>
                             <Text style={styles.emptySubtitle}>
                                 Liste sekmesinden bir köpek ýrký seçip Detay ekranýndan kaydedebilirsiniz.
