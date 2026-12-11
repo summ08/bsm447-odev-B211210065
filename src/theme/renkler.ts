@@ -1,4 +1,4 @@
-xport const RENKLER = {
+export const RENKLER = {
     primary: '#5C4033',       // Sýcak koyu kahve (espresso)
     primaryDark: '#432E24',
     primarySoft: '#EFE7DC',   // Yumuþak krem-bej

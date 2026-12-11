@@ -57,5 +57,104 @@ export default function KaydedilenlerScreen({ navigation }: Props) {
             </View>
         );
     }
-    }
-const styles = StyleSheet.create({})
+}
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: const styles = StyleSheet.create({
+            container: {
+                flex: 1,
+                backgroundColor: RENKLER.background,
+            },
+            metaRow: {
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                paddingHorizontal: 18,
+                paddingVertical: 10,
+                borderBottomWidth: 1,
+                borderBottomColor: RENKLER.border,
+            },
+            metaLabel: {
+                fontSize: 13,
+                fontWeight: '600',
+                color: const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+                        backgroundColor: RENKLER.background,
+  },
+  metaRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+      borderBottomColor: RENKLER.border,
+  },
+  metaLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+      color: RENKLER.textSecondary,
+  },
+  metaCount: {
+    fontSize: 13,
+    fontWeight: '700',
+      color: RENKLER.accentText,
+  },.textSecondary,
+            },
+            metaCount: {
+                fontSize: 13,
+                fontWeight: '700',
+                color: RENKLER.accentText,
+            },.background,
+    },
+    metaRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: 18,
+        paddingVertical: 10,
+        borderBottomWidth: 1,
+        borderBottomColor: RENKLER.border,
+    },
+    metaLabel: {
+        fontSize: 13,
+        fontWeight: '600',
+        color: RENKLER.textSecondary,
+    },
+    metaCount: {
+        fontSize: 13,
+        fontWeight: '700',
+        color: RENKLER.accentText,
+    },
+padding: 24,
+  },
+centered: {
+    flex: 1,
+        justifyContent: 'center',
+            alignItems: 'center',
+                padding: 24,
+  },
+emptyIconCircle: {
+    width: 72,
+        height: 72,
+            borderRadius: 36,
+        backgroundColor: RENKLER.primarySoft,
+                    justifyContent: 'center',
+                        alignItems: 'center',
+  },
+emptyTitle: {
+    marginTop: 14,
+        fontSize: 17,
+            fontWeight: '700',
+                color: RENKLER.textPrimary,
+  },
+emptySubtitle: {
+    marginTop: 6,
+        fontSize: 14,
+        color: RENKLER.textSecondary,
+                textAlign: 'center',
+                    lineHeight: 20,
+  },
+});

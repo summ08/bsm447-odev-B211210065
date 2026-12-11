@@ -9,6 +9,10 @@ interface IrkGorselleriYaniti {
     message: string[];
     status: string;
 }
+interface TekliIrkGorselYaniti {
+    message: string;
+    status: string;
+}
 /**
  * Dog CEO API'sinden tüm ýrklarý çeker ve varyant d (R–Z ile baþlayanlar) için süzer.
  */
@@ -25,14 +29,32 @@ return Object.keys(data.message)
     .filter((irkAdi) => rzPattern.test(irkAdi))
     .map((irkAdi) => ({
         name: irkAdi,
-        altIrklar: Array.isArray(data.message[irkAdi]) ? data.message[breedName] : [],
+        altIrklar: Array.isArray(data.message[irkAdi]) ? data.message[irkAdi] : [],
     }));
+}
+/**
+ * Liste kartlarý için seçilen köpek ýrkýna ait 1 önizleme fotoðrafý çeker.
+ */
+export async function fetchBreedThumbnail(breedName: string): Promise<string | undefined> {
+    try {
+        const url = `${IRK_GORSELLERI_TABAN_URL}/${encodeURIComponent(irkAdi)}/images/random`;
+        const response = await fetch(url);
+        if (!response.ok) {
+            return undefined;
+        }
+        const data: TekliIrkGorselYaniti = await response.json();
+        return data.status === 'success' && typeof data.message === 'string'
+            ? data.message
+            : undefined;
+    } catch {
+        return undefined;
+    }
 }
 /**
  * Seçilen köpek ýrký için 3 rastgele fotoðraf URL'si döndürür.
  */
 export async function irkGorselleriniGetir(irkAdi: string): Promise<string[]> {
-    const url = `${IRK_GORSELLERI_TABAN_URL}/${encodeURIComponent(breedName)}/images/random/3`;
+    const url = `${IRK_GORSELLERI_TABAN_URL}/${encodeURIComponent(irkAdi)}/images/random/3`;
     const response = await fetch(url);
     if (!response.ok) {
         throw new Error(`Görseller yüklenemedi: ${response.status}`);
