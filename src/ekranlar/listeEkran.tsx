@@ -87,4 +87,40 @@ if (error) {
 }
 return (
     )
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+    featuredImage: {
+        width: 82,
+        height: 82,
+        borderRadius: 14,
+        backgroundColor: RENKLER.surfaceMuted,
+    },
+    featuredInfo: {
+        flex: 1,
+        gap: 3,
+    },
+    featuredEyebrow: {
+        fontSize: 11,
+        fontWeight: '800',
+        letterSpacing: 0.7,
+        color: RENKLER.accentText,
+    },
+    featuredTitle: {
+        fontSize: 20,
+        fontWeight: '800',
+        color: RENKLER.textPrimary,
+    },
+    featuredSub: {
+        fontSize: 13,
+        color: RENKLER.textSecondary,
+        fontWeight: '500',
+    },
+    emptyBox: {
+        paddingVertical: 48,
+        alignItems: 'center',
+        gap: 10,
+    },
+    emptyText: {
+        fontSize: 15,
+        color: RENKLER.textSecondary,
+        fontWeight: '500',
+    },})
