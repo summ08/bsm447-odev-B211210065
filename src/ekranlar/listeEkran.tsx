@@ -88,6 +88,66 @@ if (error) {
 return (
     )
 const styles = StyleSheet.create({
+},
+    retryButton: {
+        marginTop: 16,
+        backgroundColor: RENKLER.primary,
+    paddingHorizontal: 22,
+    paddingVertical: 11,
+    borderRadius: 12,
+},
+    retryButtonText: {
+        color: RENKLER.white,
+    fontWeight: '700',
+    fontSize: 15,
+},
+    topPanel: {
+        backgroundColor: RENKLER.background,
+    paddingHorizontal: 16,
+    paddingTop: 4,
+    paddingBottom: 10,
+    borderBottomWidth: 1,
+        borderBottomColor: RENKLER.border,
+    gap: 10,
+},
+    controlsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+},
+    searchBox: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+        backgroundColor: RENKLER.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+        borderColor: RENKLER.border,
+    paddingHorizontal: 12,
+    height: 44,
+},
+    searchIcon: {
+    marginRight: 8,
+},
+    searchInput: {
+    flex: 1,
+    fontSize: 15,
+        color: RENKLER.textPrimary,
+},
+    sortButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+        backgroundColor: RENKLER.primary,
+    paddingHorizontal: 14,
+    height: 44,
+    borderRadius: 12,
+    gap: 6,
+},
+    sortButtonPressed: {
+    opacity: 0.85,
+},
+    sortButtonText: {
+        color: RENKLER.white,
     featuredImage: {
         width: 82,
         height: 82,
