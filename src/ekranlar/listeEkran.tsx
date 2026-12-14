@@ -85,8 +85,60 @@ if (error) {
         </View>
     );
 }
-return (
-    )
+return ({ filteredAndSortedBreeds.length } / { breeds.length }
+          </Text >
+        </View >
+      </View >
+    <FlatList
+        data={filteredAndSortedBreeds}
+        keyExtractor={(item) => item.name}
+        contentContainerStyle={styles.listContent}
+        ListHeaderComponent={
+            showFeaturedHeader ? (
+                <Pressable
+                    style={({ pressed }) => [
+                        styles.featuredCard,
+                        pressed && styles.featuredCardPressed,
+                    ]}
+                    onPress={() => navigation.navigate('Detay', { breed: featuredBreed })}
+                >
+                    <Image
+                        source={{ uri: featuredBreed.thumbnailUrl }}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredInfo}>
+                        <Text style={styles.featuredEyebrow}>ÖNE ÇIKAN IRK</Text>
+                        <Text style={styles.featuredTitle}>
+                            {formatBreedName(featuredBreed.name)}
+                        </Text>
+                        <Text style={styles.featuredSub}>
+                            {featuredBreed.subBreeds.length > 0
+                                ? `${featuredBreed.subBreeds.length} alt ýrk · Fotoðraflarý gör`
+                                : 'Fotoðraflarý ve detaylarý gör'}
+                        </Text>
+                    </View>
+                    <Ionicons name="arrow-forward-circle" size={26} color={RENKLER.accent} />
+                </Pressable>
+            ) : undefined
+        }
+        renderItem={({ item }) => (
+            <BreedCard
+                breed={item}
+                isSaved={isSaved(item.name)}
+                onPress={() => navigation.navigate('Detay', { breed: item })}
+            />
+        )}
+        ListEmptyComponent={
+            <View style={styles.emptyBox}>
+                <Ionicons name="search-outline" size={36} color={RENKLER.textMuted} />
+                <Text style={styles.emptyText}>Aramanýzla eþleþen ýrk bulunamadý.</Text>
+            </View>
+        }
+    />
+    </View >
+    );
+}
 const styles = StyleSheet.create({
 },
     retryButton: {
