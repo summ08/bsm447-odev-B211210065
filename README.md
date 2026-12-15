@@ -16,14 +16,14 @@
 
 ## Ekran Görüntüleri
 
-- **Liste Ekranı:** *(eklenecek)*
-- **Detay Ekranı:** *(eklenecek)*
-- **Kaydedilenler Ekranı:** *(eklenecek)*
+| Liste Ekranı | Detay Ekranı | Kaydedilenler Ekranı |
+| :---: | :---: | :---: |
+| ![Liste Ekranı](screenshots/liste.jpeg) | ![Detay Ekranı](screenshots/detay.jpeg) | ![Kaydedilenler Ekranı](screenshots/kaydedilenler.jpeg) |
 
 ## APK ve Ekran Kaydı Bağlantıları
 
 - **APK Build / İndirme Sayfası (`eas build -p android --profile preview`):** [EAS Build (36a828fb-375f-4a11-afd4-47a30c36b357)](https://expo.dev/accounts/sumeyyeustun/projects/bsm447-odev-b211210065/builds/36a828fb-375f-4a11-afd4-47a30c36b357)
-- **Ekran Kaydı Bağlantısı (en fazla 1 dakika, 3 ekranı gösteren):** *(eklenecek)*
+- **Ekran Kaydı (3 ekranı gösteren):** [Uygulama Ekran Kaydı (MP4)](screenshots/ekran-kaydi.mp4)
 
 ## Kurulum ve Çalıştırma
 
