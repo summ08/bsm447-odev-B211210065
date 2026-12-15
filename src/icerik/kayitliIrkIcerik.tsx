@@ -1,68 +1,66 @@
-import React, { createIcerik, useContext, useEffect, useState } from 'react';
-import { kayitliIrklariYukle, kaliciKayitliIrklar, kayitliIrklar } from '../storage/kayitliCinsler';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { kaliciKayitliIrklar, kayitliIrklariYukle } from '../storage/kayitliCinsler';
 import { BreedItem } from '../types/breed';
 
-interface kayitliIrkIcerikDeger {
-    kayitliIrklar: BreedItem[];
-    kayitliMi: (irkAdi: string) => boolean;
-    toggleKayitliIrk: (irk: BreedItem) => Promise<void>;
-
+interface KayitliIrkIcerikDeger {
+  kayitliIrklar: BreedItem[];
+  kayitYukleniyorMu: boolean;
+  kayitliMi: (irkAdi: string) => boolean;
+  toggleKayitliIrk: (irk: BreedItem) => Promise<void>;
 }
-const kayitliIrkIcerik = createIcerik<kayitliIrkIcerikDeger | undefined>(undefined);
 
-export function KayitliIrkDeposu({ children }: {
-    children: React.ReactNode
+const KayitliIrkIcerik = createContext<KayitliIrkIcerikDeger | undefined>(undefined);
 
-}) {
-    const [ kayitliIrklar, setKayitliIrklar] = useState<BreedItem[]>([]);
-    const [kayitYukleniyorMu, setKayitYUkleniyorMu] = useState(true);
+export function KayitliIrkDeposu({ children }: { children: React.ReactNode }) {
+  const [kayitliIrklar, setKayitliIrklar] = useState<BreedItem[]>([]);
+  const [kayitYukleniyorMu, setKayitYukleniyorMu] = useState(true);
 
-    useEffect(() => {
-        let aktif = true;
-        kayitliIrklariYukle()
-            .then((items) => {
-                if (aktif) {
-                setKayitliIrklar(items);
-            }
-    })
-        .finally(() => {
-            if (aktif) {
-                setKayitliIrklar(false);
-            }
-        });
+  useEffect(() => {
+    let aktif = true;
+    kayitliIrklariYukle()
+      .then((items) => {
+        if (aktif) {
+          setKayitliIrklar(items);
+        }
+      })
+      .finally(() => {
+        if (aktif) {
+          setKayitYukleniyorMu(false);
+        }
+      });
+
     return () => {
-        aktif = false;
+      aktif = false;
     };
-}, []);
+  }, []);
 
-const kayitliMi = (breedName: string): boolean => {
-    return kayitliIrklar.some((item) => item.name === breedName);
-};
+  const kayitliMi = (irkAdi: string): boolean => {
+    return kayitliIrklar.some((item) => item.name === irkAdi);
+  };
 
-const toggleKayitliIrk = async (breed: BreedItem): Promise<void> => {
-    const bulunan = kayitliMi(breed.name);
+  const toggleKayitliIrk = async (irk: BreedItem): Promise<void> => {
+    const bulunan = kayitliMi(irk.name);
     const guncel = bulunan
-        ? kayitliIrklar.filter((item) => item.name !== breed.name)
-        : [...kayitliIrklar, breed];
+      ? kayitliIrklar.filter((item) => item.name !== irk.name)
+      : [...kayitliIrklar, irk];
 
     setKayitliIrklar(guncel);
     await kaliciKayitliIrklar(guncel);
-};
+  };
 
-
-return (
-    <kayitliIrkIcerik.Provider
-        value={{ kayitliIrk, kayitliMi, guncelMi, toggleKayitliIrk }}
+  return (
+    <KayitliIrkIcerik.Provider
+      value={{ kayitliIrklar, kayitYukleniyorMu, kayitliMi, toggleKayitliIrk }}
     >
-        {children}
-    </kayitliIrkIcerik.Provider>
-);
-
+      {children}
+    </KayitliIrkIcerik.Provider>
+  );
 }
-export function useKayitliIrklar(): kayitliIrkIcerikDeger {
-    const icerik = useIcerik(kayitliIrkIcerik);
-    if (!icerik) {
-        throw new Error('useKayitliIrklar, KayitliIrkDeposu içinde kullanýlmalý.');
-    }
-    return icerik;
+
+export function useKayitliIrklar(): KayitliIrkIcerikDeger {
+  const icerik = useContext(KayitliIrkIcerik);
+  if (!icerik) {
+    throw new Error('useKayitliIrklar, KayitliIrkDeposu iÃ§inde kullanÄ±lmalÄ±dÄ±r.');
+  }
+  return icerik;
 }

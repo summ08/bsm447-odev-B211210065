@@ -1,21 +1,22 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BreedItem } from '../types/breed';
 
-const KAY›TL›_›RK_ANAHTAR› = '@bsm447_k33_kayitli_irklar';
+const KAYITLI_IRK_ANAHTARI = '@bsm447_k33_kayitli_irklar';
 
 export async function kayitliIrklariYukle(): Promise<BreedItem[]> {
-	const ham = await AsyncStorage.getItem(KAY›TL›_›RK_ANAHTAR›);
-	if (!ham) {
-		return [];
-	}
+  const ham = await AsyncStorage.getItem(KAYITLI_IRK_ANAHTARI);
+  if (!ham) {
+    return [];
+  }
 
-	try {
-		const parcalanmis = JSON.parse(ham);
-		return Array.isArray(parcalanmis) ? parcalanmis : [];
-	} catch {
-		return [];
-	}
+  try {
+    const parcalanmis = JSON.parse(ham);
+    return Array.isArray(parcalanmis) ? parcalanmis : [];
+  } catch {
+    return [];
+  }
 }
-export async function kaliciKayitli›rklar(breeds: BreedItem[]): Promise<void> {
-	await AsyncStorage.setItem(KAY›TL›_›RK_ANAHTAR›, JSON.stringify(breeds));
+
+export async function kaliciKayitliIrklar(irklar: BreedItem[]): Promise<void> {
+  await AsyncStorage.setItem(KAYITLI_IRK_ANAHTARI, JSON.stringify(irklar));
 }

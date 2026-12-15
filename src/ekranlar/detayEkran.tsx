@@ -1,135 +1,142 @@
 import React, { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Image,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { irkGorselleriniGetir, irkAdiniDuzenle } from '../api/kopekApi';
+import { irkAdiniDuzenle, irkGorselleriniGetir } from '../api/kopekApi';
 import { useKayitliIrklar } from '../icerik/kayitliIrkIcerik';
 import { RENKLER } from '../theme/renkler';
 import { RootStackParamList } from '../types/breed';
+
 type Props = NativeStackScreenProps<RootStackParamList, 'Detay'>;
 
+export default function DetayEkran({ route }: Props) {
+  const { breed } = route.params;
+  const { kayitliMi, toggleKayitliIrk } = useKayitliIrklar();
 
-export default function detayEkran({ route }: Props) {
-    const { breed } = route.params;
-    const { kayitliMi, toggleSaveBreed } = useKayitliIrklar();
-    const [images, setImages] = useState<string[]>([]);
-    const [loadingImages, setLoadingImages] = useState(true);
-    const [imageError, setImageError] = useState<string | null>(null);
-    const saved = isSaved(breed.name);
-    const loadImages = async () => {
-        try {
-            setLoadingImages(true);
-            setImageError(null);
-            const urls = await irkGorselleriniGetir(breed.name);
-            setImages(urls);
-        } catch (err) {
-            const message = err instanceof Error ? err.message : 'Fotoðraflar yüklenemedi.';
-            setImageError(message);
-        } finally {
-            setLoadingImages(false);
-        }
-    };
-useEffect(() => {
-    loadImages();
-}, [breed.name]);
-return (
+  const [gorseller, setGorseller] = useState<string[]>([]);
+  const [gorselYukleniyor, setGorselYukleniyor] = useState(true);
+  const [gorselHata, setGorselHata] = useState<string | null>(null);
+
+  const kayitli = kayitliMi(breed.name);
+
+  const gorselleriYukle = async () => {
+    try {
+      setGorselYukleniyor(true);
+      setGorselHata(null);
+      const urller = await irkGorselleriniGetir(breed.name);
+      setGorseller(urller);
+    } catch (err) {
+      const mesaj = err instanceof Error ? err.message : 'FotoÄŸraflar yÃ¼klenemedi.';
+      setGorselHata(mesaj);
+    } finally {
+      setGorselYukleniyor(false);
+    }
+  };
+
+  useEffect(() => {
+    gorselleriYukle();
+  }, [breed.name]);
+
+  return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-        <View style={styles.heroCard}>
-            <View style={styles.titleRow}>
-                <View style={styles.titleTextGroup}>
-                    <Text style={styles.heroEyebrow}>KÖPEK IRKI · R–Z</Text>
-                    <Text style={styles.breedTitle}>{irkAdiniDuzenle(breed.name)}</Text>
-                    <Text style={styles.breedMeta}>
-                        Alt ýrk sayýsý: {breed.altIrk.length}
-                    </Text>
-                </View>
-                <View style={styles.pawBadge}>
-                    <Ionicons name="paw" size={26} color={RENKLER.accent} />
-                </View>
-            </View>
-              </View>
+      <View style={styles.heroCard}>
+        <View style={styles.titleRow}>
+          <View style={styles.titleTextGroup}>
+            <Text style={styles.heroEyebrow}>KÃ–PEK IRKI Â· Râ€“Z</Text>
+            <Text style={styles.breedTitle}>{irkAdiniDuzenle(breed.name)}</Text>
+            <Text style={styles.breedMeta}>
+              Alt Ä±rk sayÄ±sÄ±: {breed.altIrklar.length}
+            </Text>
+          </View>
+
+          <View style={styles.pawBadge}>
+            <Ionicons name="paw" size={26} color={RENKLER.accent} />
+          </View>
         </View>
+
         <Pressable
           style={({ pressed }) => [
             styles.saveButton,
-            saved ? styles.removeButton : styles.addButton,
+            kayitli ? styles.removeButton : styles.addButton,
             pressed && styles.buttonPressed,
           ]}
-          onPress={() => toggleSaveBreed(breed)}
+          onPress={() => toggleKayitliIrk(breed)}
         >
           <Ionicons
-            name={saved ? 'bookmark' : 'bookmark-outline'}
+            name={kayitli ? 'bookmark' : 'bookmark-outline'}
             size={18}
             color={RENKLER.white}
           />
           <Text style={styles.saveButtonText}>
-            {saved ? 'Kaydedilenlerden çýkar' : 'Kaydet'}
+            {kayitli ? 'Kaydedilenlerden Ã§Ä±kar' : 'Kaydet'}
           </Text>
         </Pressable>
-      </View >
-        <View style={styles.sectionCard}>
-            <Text style={styles.sectionTitle}>Alt Irklar</Text>
-            {breed.subBreeds.length > 0 ? (
-                <View style={styles.subBreedList}>
-                    {breed.subBreeds.map((sub) => (
-                        <View key={sub} style={styles.subBreedChip}>
-                             <Text style={styles.subBreedChipText}>{irkAdiniDuzenle(sub)}</Text>
+      </View>
+
+      <View style={styles.sectionCard}>
+        <Text style={styles.sectionTitle}>Alt Irklar</Text>
+        {breed.altIrklar.length > 0 ? (
+          <View style={styles.subBreedList}>
+            {breed.altIrklar.map((altIrk) => (
+              <View key={altIrk} style={styles.subBreedChip}>
+                <Text style={styles.subBreedChipText}>{irkAdiniDuzenle(altIrk)}</Text>
               </View>
             ))}
           </View>
         ) : (
           <Text style={styles.emptySubText}>
-            Bu ýrka ait alt ýrk bulunmamaktadýr.
+            Bu Ä±rka ait alt Ä±rk bulunmamaktadÄ±r.
           </Text>
         )}
       </View>
+
       <View style={styles.sectionCard}>
         <View style={styles.sectionHeader}>
-               <Text style={styles.sectionTitleNoMargin}>Fotoðraflar (3 Rastgele)</Text>
+          <Text style={styles.sectionTitleNoMargin}>FotoÄŸraflar (3 Rastgele)</Text>
           <Pressable
-            onPress={loadImages}
+            onPress={gorselleriYukle}
             style={({ pressed }) => [styles.refreshChip, pressed && styles.buttonPressed]}
-          >     
-                    <Ionicons name="refresh" size={14} color={RENKLER.primary} />
-                    <Text style={styles.refreshChipText}>Yenile</Text>
+          >
+            <Ionicons name="refresh" size={14} color={RENKLER.primary} />
+            <Text style={styles.refreshChipText}>Yenile</Text>
           </Pressable>
-            </View>
+        </View>
 
-            {loadingImages ? (
-                <View style={styles.imageLoadingBox}>
-                    <ActivityIndicator size="large" color={RENKLER.primary} />
-                    <Text style={styles.loadingText}>Fotoðraflar getiriliyor...</Text>
-                </View>
-            ) : imageError ? (
-                <View style={styles.imageLoadingBox}>
-                    <Text style={styles.errorText}>{imageError}</Text>
-                    <Pressable style={styles.retryButton} onPress={loadImages}>
-                        <Text style={styles.retryButtonText}>Tekrar dene</Text>
-                    </Pressable>
-                </View>
-            ) : (
-                <View style={styles.galleryContainer}>
-                    {images[0] && (
-                        <Image
-                            source={{ uri: images[0] }}
-                            style={styles.featuredImage}
-                            resizeMode="cover"
-                        />
-                    )}
-                    {images.length > 1 && (
-                        <View style={styles.secondaryImagesRow}>
-                            {images.slice(1).map((url, index) => (
-                                <Image
-                                    key={`${url}-${index}`}
-                                                        source={{ uri: url }}
+        {gorselYukleniyor ? (
+          <View style={styles.imageLoadingBox}>
+            <ActivityIndicator size="large" color={RENKLER.primary} />
+            <Text style={styles.loadingText}>FotoÄŸraflar getiriliyor...</Text>
+          </View>
+        ) : gorselHata ? (
+          <View style={styles.imageLoadingBox}>
+            <Text style={styles.errorText}>{gorselHata}</Text>
+            <Pressable style={styles.retryButton} onPress={gorselleriYukle}>
+              <Text style={styles.retryButtonText}>Tekrar dene</Text>
+            </Pressable>
+          </View>
+        ) : (
+          <View style={styles.galleryContainer}>
+            {gorseller[0] && (
+              <Image
+                source={{ uri: gorseller[0] }}
+                style={styles.featuredImage}
+                resizeMode="cover"
+              />
+            )}
+            {gorseller.length > 1 && (
+              <View style={styles.secondaryImagesRow}>
+                {gorseller.slice(1).map((url, index) => (
+                  <Image
+                    key={`${url}-${index}`}
+                    source={{ uri: url }}
                     style={styles.secondaryImage}
                     resizeMode="cover"
                   />
@@ -139,7 +146,186 @@ return (
           </View>
         )}
       </View>
-    </ScrollView >
+    </ScrollView>
   );
 }
-const styles = StyleSheet.create({})
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: RENKLER.background,
+  },
+  content: {
+    padding: 16,
+    gap: 14,
+  },
+  heroCard: {
+    backgroundColor: RENKLER.surface,
+    borderRadius: 16,
+    padding: 18,
+    borderWidth: 1,
+    borderColor: RENKLER.border,
+    gap: 16,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  titleTextGroup: {
+    flex: 1,
+    gap: 4,
+  },
+  heroEyebrow: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.8,
+    color: RENKLER.accentText,
+  },
+  breedTitle: {
+    fontSize: 26,
+    fontWeight: '800',
+    color: RENKLER.textPrimary,
+  },
+  breedMeta: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: RENKLER.textSecondary,
+  },
+  pawBadge: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: RENKLER.accentSoft,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  saveButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 13,
+    borderRadius: 12,
+    gap: 8,
+  },
+  addButton: {
+    backgroundColor: RENKLER.accent,
+  },
+  removeButton: {
+    backgroundColor: RENKLER.danger,
+  },
+  buttonPressed: {
+    opacity: 0.85,
+  },
+  saveButtonText: {
+    color: RENKLER.white,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  sectionCard: {
+    backgroundColor: RENKLER.surface,
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: RENKLER.border,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: RENKLER.textPrimary,
+    marginBottom: 10,
+  },
+  sectionTitleNoMargin: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: RENKLER.textPrimary,
+  },
+  subBreedList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  subBreedChip: {
+    backgroundColor: RENKLER.surfaceMuted,
+    borderWidth: 1,
+    borderColor: RENKLER.border,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  subBreedChipText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: RENKLER.primary,
+  },
+  emptySubText: {
+    fontSize: 14,
+    color: RENKLER.textSecondary,
+  },
+  refreshChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: RENKLER.surfaceMuted,
+    borderWidth: 1,
+    borderColor: RENKLER.border,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: 10,
+    gap: 5,
+  },
+  refreshChipText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: RENKLER.primary,
+  },
+  imageLoadingBox: {
+    paddingVertical: 32,
+    alignItems: 'center',
+  },
+  loadingText: {
+    marginTop: 10,
+    fontSize: 14,
+    color: RENKLER.textSecondary,
+  },
+  errorText: {
+    fontSize: 14,
+    color: RENKLER.danger,
+    textAlign: 'center',
+  },
+  retryButton: {
+    marginTop: 12,
+    backgroundColor: RENKLER.primary,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 10,
+  },
+  retryButtonText: {
+    color: RENKLER.white,
+    fontWeight: '700',
+  },
+  galleryContainer: {
+    gap: 10,
+  },
+  featuredImage: {
+    width: '100%',
+    height: 220,
+    borderRadius: 12,
+    backgroundColor: RENKLER.surfaceMuted,
+  },
+  secondaryImagesRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  secondaryImage: {
+    flex: 1,
+    height: 150,
+    borderRadius: 12,
+    backgroundColor: RENKLER.surfaceMuted,
+  },
+});

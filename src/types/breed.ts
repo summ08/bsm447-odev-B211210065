@@ -1,21 +1,21 @@
-
 /*
-BreedItem: Apıden gelen her gir ırkın adını(name) ve alt ırk dizisini(sunBreeds)tutar
-MainParamaList ve rootstackparamlist detay ekranına route. params ile breed nesnesi göndereceğmizi typescripte bildirir
+  BreedItem: API'den gelen her kÃ¶pek Ä±rkÄ±nÄ±n adÄ±nÄ± (name),
+  alt Ä±rk dizisini (altIrklar) ve Ã¶nizleme fotoÄŸraf adresini tutar.
+  MainTabParamList ve RootStackParamList, ekranlar arasÄ± geÃ§iÅŸ ve
+  route.params ile veri aktarÄ±mÄ± tiplerini TypeScript'e bildirir.
 */
-
 export interface BreedItem {
-    name: string;
-    altIrklar: string[];
-
+  name: string;
+  altIrklar: string[];
+  onizlemeUrl?: string;
 }
+
 export type MainTabParamList = {
-    Liste: undefined;
-    Kaydedilenler: undefined;
-
+  Liste: undefined;
+  Kaydedilenler: undefined;
 };
-export type RootStackParamList = {
-    MainTabs: undefined;
-    Detay: { breed: BreedItem };
 
+export type RootStackParamList = {
+  MainTabs: undefined;
+  Detay: { breed: BreedItem };
 };

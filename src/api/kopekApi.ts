@@ -1,74 +1,89 @@
 import { BreedItem } from '../types/breed';
+
 const IRK_LISTESI_URL = 'https://dog.ceo/api/breeds/list/all';
 const IRK_GORSELLERI_TABAN_URL = 'https://dog.ceo/api/breed';
+
 interface IrkListesiYaniti {
-    message: Record<string, string[]>;
-    status: string;
+  message: Record<string, string[]>;
+  status: string;
 }
+
 interface IrkGorselleriYaniti {
-    message: string[];
-    status: string;
+  message: string[];
+  status: string;
 }
+
 interface TekliIrkGorselYaniti {
-    message: string;
-    status: string;
+  message: string;
+  status: string;
 }
+
 /**
- * Dog CEO API'sinden tüm ýrklarý çeker ve varyant d (R–Z ile baþlayanlar) için süzer.
+ * Dog CEO API'sinden tÃ¼m Ä±rklarÄ± Ã§eker ve varyant d (Râ€“Z ile baÅŸlayanlar) iÃ§in sÃ¼zer.
  */
 export async function rzIrklariniGetir(): Promise<BreedItem[]> {
-    const response = await fetch(IRK_LISTESI_URL);
-    if (!response.ok) {
-        throw new Error(`API hatasý: ${response.status}`);
-    }
-    const data: IrkListesiYaniti = await response.json();
-    if (data.status !== 'success' || !data.message) {throw new Error('Beklenmeyen API yanýtý');
+  const response = await fetch(IRK_LISTESI_URL);
+  if (!response.ok) {
+    throw new Error(`API hatasÄ±: ${response.status}`);
   }
-const rzPattern = /^[r-z]/i;
-return Object.keys(data.message)
+
+  const data: IrkListesiYaniti = await response.json();
+  if (data.status !== 'success' || !data.message) {
+    throw new Error('Beklenmeyen API yanÄ±tÄ±');
+  }
+
+  const rzPattern = /^[r-z]/i;
+
+  return Object.keys(data.message)
     .filter((irkAdi) => rzPattern.test(irkAdi))
     .map((irkAdi) => ({
-        name: irkAdi,
-        altIrklar: Array.isArray(data.message[irkAdi]) ? data.message[irkAdi] : [],
+      name: irkAdi,
+      altIrklar: Array.isArray(data.message[irkAdi]) ? data.message[irkAdi] : [],
     }));
 }
+
 /**
- * Liste kartlarý için seçilen köpek ýrkýna ait 1 önizleme fotoðrafý çeker.
+ * Liste kartlarÄ± iÃ§in seÃ§ilen kÃ¶pek Ä±rkÄ±na ait 1 Ã¶nizleme fotoÄŸrafÄ± Ã§eker.
  */
-export async function fetchBreedThumbnail(breedName: string): Promise<string | undefined> {
-    try {
-        const url = `${IRK_GORSELLERI_TABAN_URL}/${encodeURIComponent(irkAdi)}/images/random`;
-        const response = await fetch(url);
-        if (!response.ok) {
-            return undefined;
-        }
-        const data: TekliIrkGorselYaniti = await response.json();
-        return data.status === 'success' && typeof data.message === 'string'
-            ? data.message
-            : undefined;
-    } catch {
-        return undefined;
-    }
-}
-/**
- * Seçilen köpek ýrký için 3 rastgele fotoðraf URL'si döndürür.
- */
-export async function irkGorselleriniGetir(irkAdi: string): Promise<string[]> {
-    const url = `${IRK_GORSELLERI_TABAN_URL}/${encodeURIComponent(irkAdi)}/images/random/3`;
+export async function irkOnizlemeGetir(irkAdi: string): Promise<string | undefined> {
+  try {
+    const url = `${IRK_GORSELLERI_TABAN_URL}/${encodeURIComponent(irkAdi)}/images/random`;
     const response = await fetch(url);
     if (!response.ok) {
-        throw new Error(`Görseller yüklenemedi: ${response.status}`);
+      return undefined;
     }
-    const data: IrkGorselleriYaniti = await response.json();
-    if (data.status !== 'success' || !Array.isArray(data.message)) {
-        throw new Error('Görsel yanýtý geçersiz');
-    }
-    return data.message;
+
+    const data: TekliIrkGorselYaniti = await response.json();
+    return data.status === 'success' && typeof data.message === 'string'
+      ? data.message
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
+
 /**
- * Irk veya alt ýrk adýnýn baþ harfini büyütür.
+ * SeÃ§ilen kÃ¶pek Ä±rkÄ± iÃ§in 3 rastgele fotoÄŸraf URL'si dÃ¶ndÃ¼rÃ¼r.
  */
-export function irkAdiniDuzenle(name: string): string {
-    if (!name) return '';
-    return name.charAt(0).toUpperCase() + name.slice(1);
+export async function irkGorselleriniGetir(irkAdi: string): Promise<string[]> {
+  const url = `${IRK_GORSELLERI_TABAN_URL}/${encodeURIComponent(irkAdi)}/images/random/3`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`GÃ¶rseller yÃ¼klenemedi: ${response.status}`);
+  }
+
+  const data: IrkGorselleriYaniti = await response.json();
+  if (data.status !== 'success' || !Array.isArray(data.message)) {
+    throw new Error('GÃ¶rsel yanÄ±tÄ± geÃ§ersiz');
+  }
+
+  return data.message;
+}
+
+/**
+ * Irk veya alt Ä±rk adÄ±nÄ±n baÅŸ harfini bÃ¼yÃ¼tÃ¼r.
+ */
+export function irkAdiniDuzenle(ad: string): string {
+  if (!ad) return '';
+  return ad.charAt(0).toUpperCase() + ad.slice(1);
 }
