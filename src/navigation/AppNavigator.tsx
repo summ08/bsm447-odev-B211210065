@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ListeEkran from '../ekranlar/listeEkran';
 import KaydedilenlerEkran from '../ekranlar/kaydedilenlerEkran';
 import DetayEkran from '../ekranlar/detayEkran';
@@ -13,6 +14,8 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function MainTabs() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -32,8 +35,8 @@ function MainTabs() {
           backgroundColor: RENKLER.surface,
           borderTopColor: RENKLER.border,
           borderTopWidth: 1,
-          height: 62,
-          paddingBottom: 8,
+          height: 58 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 6,
         },
         tabBarLabelStyle: {
@@ -88,12 +91,12 @@ export default function AppNavigator() {
         <Stack.Screen
           name="MainTabs"
           component={MainTabs}
-          options={{ headerShown: false }}
+          options={{ headerShown: false, title: 'Geri', headerBackTitle: 'Geri' }}
         />
         <Stack.Screen
           name="Detay"
           component={DetayEkran}
-          options={{ title: 'Irk Detayı' }}
+          options={{ title: 'Irk Detayı', headerBackTitle: 'Geri' }}
         />
       </Stack.Navigator>
     </NavigationContainer>
